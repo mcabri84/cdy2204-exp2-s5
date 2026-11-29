@@ -2,7 +2,7 @@
   "info": {
     "name": "CDY2204 S6 Sumativa 2 Reservas y tickets",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Demostracion individual S5: API Gateway, B2C, Spring Security y resumenes PDF/S3. Datos ficticios. Ejecutar en orden; elimina solo el resumen generado en esta corrida."
+    "description": "Demostración individual S6 Sumativa 2: API Gateway, Azure AD B2C, Spring Security y tickets PDF/S3. Datos ficticios. Ejecutar en orden; elimina solo el ticket generado en esa corrida."
   },
   "auth": {
     "type": "oauth2",

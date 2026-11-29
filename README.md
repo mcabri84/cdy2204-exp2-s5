@@ -92,3 +92,7 @@ La IP actual de EC2 es 3.219.35.28. Las once integraciones del Gateway se actual
 La corrida histórica del 23 de noviembre se conserva con su fecha y método. La grabación Teams de 5 a 10 minutos y su entrega en AVA se realizan por separado.
 
 La auditoría final refuerza las comprobaciones de estadísticas (una reserva, dos entradas, ventas 20000), detalle modificado y cabeceras binarias PDF/ZIP. La última corrida aprobó las 31 comprobaciones contra AWS real.
+
+## Evidencia directa en Postman web
+
+El estudiante ejecutó la colección en el Runner de Postman web el 29 de noviembre de 2026 a las 19:45:29 de Santiago: 31 pruebas aprobadas, cero fallidas, omitidas y errores, en una iteración y 10,399 segundos. La captura original está en evidencias/postman-runner-s6.png y sus datos en evidencias/postman-gui-s6.json. El informe Word incluye una ampliación del resumen. La grabación Teams se entrega por separado.

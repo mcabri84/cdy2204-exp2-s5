@@ -1,0 +1,23 @@
+{
+  "fecha": "2026-11-29",
+  "hora_inicio_local": "19:45:29 America/Santiago",
+  "metodo": "Ejecución manual en Postman web Runner; captura proporcionada por el estudiante y revisada visualmente",
+  "coleccion": "CDY2204 S6 Sumativa 2 Reservas y tickets",
+  "solicitudes_coleccion": 15,
+  "iteraciones": 1,
+  "pruebas": 31,
+  "aprobadas": 31,
+  "fallidas": 0,
+  "omitidas": 0,
+  "errores": 0,
+  "duracion_ms": 10399,
+  "promedio_respuesta_ms": 580,
+  "captura": "postman-runner-s6.png",
+  "captura_original_sin_editar": true,
+  "observaciones": [
+    "La cabecera visible confirma Passed31,Failed0,Skipped0,Errors0.",
+    "El área visible muestra rechazo401 sin token, listado200, creación201 y estadísticas correctas.",
+    "No contiene Authorization, access tokens ni claves API.",
+    "No constituye la grabación Teams requerida."
+  ]
+}
