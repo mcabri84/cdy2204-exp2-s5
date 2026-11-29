@@ -1,0 +1,244 @@
+{
+  "fecha": "2026-11-29",
+  "cuenta": "763911473229",
+  "EC2": [
+    {
+      "Id": "i-03585a53cbc1f6a69",
+      "State": "running",
+      "IP": "3.219.35.28",
+      "Profile": "arn:aws:iam::763911473229:instance-profile/LabInstanceProfile",
+      "SecurityGroups": [
+        "sg-01fd5039eeffb751d"
+      ]
+    }
+  ],
+  "rutas": [
+    {
+      "RouteKey": "GET /api/tickets/historial",
+      "Auth": "JWT",
+      "Authorizer": "93j9so",
+      "Scopes": [
+        "eventos.access"
+      ],
+      "Target": "integrations/nky8vk9"
+    },
+    {
+      "RouteKey": "PUT /api/tickets/{id}",
+      "Auth": "JWT",
+      "Authorizer": "93j9so",
+      "Scopes": [
+        "eventos.access"
+      ],
+      "Target": "integrations/spuund6"
+    },
+    {
+      "RouteKey": "POST /api/eventos",
+      "Auth": "JWT",
+      "Authorizer": "93j9so",
+      "Scopes": [
+        "eventos.access"
+      ],
+      "Target": "integrations/80axmaa"
+    },
+    {
+      "RouteKey": "POST /api/tickets/generar/{reservaId}",
+      "Auth": "JWT",
+      "Authorizer": "93j9so",
+      "Scopes": [
+        "eventos.access"
+      ],
+      "Target": "integrations/niefw8p"
+    },
+    {
+      "RouteKey": "GET /api/tickets/{id}/descargar",
+      "Auth": "JWT",
+      "Authorizer": "93j9so",
+      "Scopes": [
+        "eventos.access"
+      ],
+      "Target": "integrations/5iihhlp"
+    },
+    {
+      "RouteKey": "DELETE /api/tickets/{id}",
+      "Auth": "JWT",
+      "Authorizer": "93j9so",
+      "Scopes": [
+        "eventos.access"
+      ],
+      "Target": "integrations/2cb9y4m"
+    },
+    {
+      "RouteKey": "GET /api/tickets/descargar",
+      "Auth": "JWT",
+      "Authorizer": "93j9so",
+      "Scopes": [
+        "eventos.access"
+      ],
+      "Target": "integrations/sgaa6to"
+    },
+    {
+      "RouteKey": "GET /api/eventos",
+      "Auth": "JWT",
+      "Authorizer": "93j9so",
+      "Scopes": [
+        "eventos.access"
+      ],
+      "Target": "integrations/x4aebjk"
+    },
+    {
+      "RouteKey": "POST /api/reservas",
+      "Auth": "JWT",
+      "Authorizer": "93j9so",
+      "Scopes": [
+        "eventos.access"
+      ],
+      "Target": "integrations/ri4ol32"
+    },
+    {
+      "RouteKey": "POST /api/tickets/{id}/subir",
+      "Auth": "JWT",
+      "Authorizer": "93j9so",
+      "Scopes": [
+        "eventos.access"
+      ],
+      "Target": "integrations/8m8pala"
+    },
+    {
+      "RouteKey": "GET /api/eventos/{id}/estadisticas",
+      "Auth": "JWT",
+      "Authorizer": "93j9so",
+      "Scopes": [
+        "eventos.access"
+      ],
+      "Target": "integrations/hpxaar0"
+    }
+  ],
+  "autorizadores": [
+    {
+      "Name": "b2c-eventos",
+      "Type": "JWT",
+      "JWT": {
+        "Audience": [
+          "0c3e4311-80ac-4edb-8a72-7c9b248cbfb1"
+        ],
+        "Issuer": "https://gestionguiasmcabri2026.b2clogin.com/tfp/3f3062b4-4f5c-4d4f-a8de-239dc8df83f7/b2c_1_eventos_signupsignin/v2.0/"
+      }
+    }
+  ],
+  "bucketPublicAccess": {
+    "PublicAccessBlockConfiguration": {
+      "BlockPublicAcls": true,
+      "IgnorePublicAcls": true,
+      "BlockPublicPolicy": true,
+      "RestrictPublicBuckets": true
+    }
+  },
+  "checks": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "ok": true,
+        "data": {
+          "Status": "Success",
+          "Output": "EFS_MONTADO\ntrue mcabri/cdy2204-exp1-s3:1fe4f20ea2090cbfe66304a2672a4b2979f9fbe8 [{\"Type\":\"bind\",\"Source\":\"/home/ec2-user/duoc-data\",\"Destination\":\"/app/data\",\"Mode\":\"\",\"RW\":true,\"Propagation\":\"rprivate\"},{\"Type\":\"bind\",\"Source\":\"/mnt/efs/tickets\",\"Destination\":\"/tickets\",\"Mode\":\"\",\"RW\":true,\"Propagation\":\"rprivate\"}]\nHTTP_BACKEND=401\n",
+          "Error": ""
+        },
+        "error": null
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "ok": true,
+        "data": [
+          {
+            "Id": "2cb9y4m",
+            "URI": "http://3.219.35.28:8080/api/tickets/{id}"
+          },
+          {
+            "Id": "5iihhlp",
+            "URI": "http://3.219.35.28:8080/api/tickets/{id}/descargar"
+          },
+          {
+            "Id": "80axmaa",
+            "URI": "http://3.219.35.28:8080/api/eventos"
+          },
+          {
+            "Id": "8m8pala",
+            "URI": "http://3.219.35.28:8080/api/tickets/{id}/subir"
+          },
+          {
+            "Id": "hpxaar0",
+            "URI": "http://3.219.35.28:8080/api/eventos/{id}/estadisticas"
+          },
+          {
+            "Id": "niefw8p",
+            "URI": "http://3.219.35.28:8080/api/tickets/generar/{reservaId}"
+          },
+          {
+            "Id": "nky8vk9",
+            "URI": "http://3.219.35.28:8080/api/tickets/historial"
+          },
+          {
+            "Id": "ri4ol32",
+            "URI": "http://3.219.35.28:8080/api/reservas"
+          },
+          {
+            "Id": "sgaa6to",
+            "URI": "http://3.219.35.28:8080/api/tickets/descargar"
+          },
+          {
+            "Id": "spuund6",
+            "URI": "http://3.219.35.28:8080/api/tickets/{id}"
+          },
+          {
+            "Id": "x4aebjk",
+            "URI": "http://3.219.35.28:8080/api/eventos"
+          }
+        ],
+        "error": null
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "ok": true,
+        "data": [
+          {
+            "Name": "lab",
+            "AutoDeploy": true,
+            "Deployment": "cshd85",
+            "Status": "Successfully deployed stage with deployment ID 'cshd85'"
+          }
+        ],
+        "error": null
+      }
+    }
+  ],
+  "azureOidc": {
+    "http": 200,
+    "issuer": "https://gestionguiasmcabri2026.b2clogin.com/tfp/3f3062b4-4f5c-4d4f-a8de-239dc8df83f7/b2c_1_eventos_signupsignin/v2.0/",
+    "jwks_uri": "https://gestionguiasmcabri2026.b2clogin.com/gestionguiasmcabri2026.onmicrosoft.com/b2c_1_eventos_signupsignin/discovery/v2.0/keys"
+  },
+  "s3Encryption": {
+    "ok": true,
+    "data": {
+      "ServerSideEncryptionConfiguration": {
+        "Rules": [
+          {
+            "ApplyServerSideEncryptionByDefault": {
+              "SSEAlgorithm": "AES256"
+            },
+            "BucketKeyEnabled": false,
+            "BlockedEncryptionTypes": {
+              "EncryptionType": [
+                "SSE-C"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "error": null
+  }
+}

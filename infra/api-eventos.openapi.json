@@ -22,7 +22,7 @@
         "x-amazon-apigateway-integration": {
           "type": "http_proxy",
           "httpMethod": "GET",
-          "uri": "http://44.200.53.204:8080/api/eventos",
+          "uri": "http://3.219.35.28:8080/api/eventos",
           "payloadFormatVersion": "1.0",
           "connectionType": "INTERNET"
         }
@@ -43,7 +43,7 @@
         "x-amazon-apigateway-integration": {
           "type": "http_proxy",
           "httpMethod": "POST",
-          "uri": "http://44.200.53.204:8080/api/eventos",
+          "uri": "http://3.219.35.28:8080/api/eventos",
           "payloadFormatVersion": "1.0",
           "connectionType": "INTERNET"
         }
@@ -66,7 +66,7 @@
         "x-amazon-apigateway-integration": {
           "type": "http_proxy",
           "httpMethod": "POST",
-          "uri": "http://44.200.53.204:8080/api/reservas",
+          "uri": "http://3.219.35.28:8080/api/reservas",
           "payloadFormatVersion": "1.0",
           "connectionType": "INTERNET"
         }
@@ -89,7 +89,7 @@
         "x-amazon-apigateway-integration": {
           "type": "http_proxy",
           "httpMethod": "GET",
-          "uri": "http://44.200.53.204:8080/api/eventos/{id}/estadisticas",
+          "uri": "http://3.219.35.28:8080/api/eventos/{id}/estadisticas",
           "payloadFormatVersion": "1.0",
           "connectionType": "INTERNET"
         },
@@ -122,7 +122,7 @@
         "x-amazon-apigateway-integration": {
           "type": "http_proxy",
           "httpMethod": "POST",
-          "uri": "http://44.200.53.204:8080/api/tickets/generar/{reservaId}",
+          "uri": "http://3.219.35.28:8080/api/tickets/generar/{reservaId}",
           "payloadFormatVersion": "1.0",
           "connectionType": "INTERNET"
         },
@@ -155,7 +155,7 @@
         "x-amazon-apigateway-integration": {
           "type": "http_proxy",
           "httpMethod": "POST",
-          "uri": "http://44.200.53.204:8080/api/tickets/{id}/subir",
+          "uri": "http://3.219.35.28:8080/api/tickets/{id}/subir",
           "payloadFormatVersion": "1.0",
           "connectionType": "INTERNET"
         },
@@ -188,7 +188,7 @@
         "x-amazon-apigateway-integration": {
           "type": "http_proxy",
           "httpMethod": "GET",
-          "uri": "http://44.200.53.204:8080/api/tickets/historial",
+          "uri": "http://3.219.35.28:8080/api/tickets/historial",
           "payloadFormatVersion": "1.0",
           "connectionType": "INTERNET"
         }
@@ -211,7 +211,7 @@
         "x-amazon-apigateway-integration": {
           "type": "http_proxy",
           "httpMethod": "PUT",
-          "uri": "http://44.200.53.204:8080/api/tickets/{id}",
+          "uri": "http://3.219.35.28:8080/api/tickets/{id}",
           "payloadFormatVersion": "1.0",
           "connectionType": "INTERNET"
         },
@@ -242,7 +242,7 @@
         "x-amazon-apigateway-integration": {
           "type": "http_proxy",
           "httpMethod": "DELETE",
-          "uri": "http://44.200.53.204:8080/api/tickets/{id}",
+          "uri": "http://3.219.35.28:8080/api/tickets/{id}",
           "payloadFormatVersion": "1.0",
           "connectionType": "INTERNET"
         },
@@ -275,7 +275,7 @@
         "x-amazon-apigateway-integration": {
           "type": "http_proxy",
           "httpMethod": "GET",
-          "uri": "http://44.200.53.204:8080/api/tickets/{id}/descargar",
+          "uri": "http://3.219.35.28:8080/api/tickets/{id}/descargar",
           "payloadFormatVersion": "1.0",
           "connectionType": "INTERNET"
         },
@@ -308,7 +308,7 @@
         "x-amazon-apigateway-integration": {
           "type": "http_proxy",
           "httpMethod": "GET",
-          "uri": "http://44.200.53.204:8080/api/tickets/descargar",
+          "uri": "http://3.219.35.28:8080/api/tickets/descargar",
           "payloadFormatVersion": "1.0",
           "connectionType": "INTERNET"
         }

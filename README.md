@@ -83,13 +83,10 @@ La integración pública usa HTTP hacia EC2:8080; el cliente usa HTTPS hacia Gat
 
 ## Validación de semana 6
 
-La colección `postman/CDY2204_S6_Sumativa2.postman_collection.json` prepara 15 solicitudes e incluye descargas por evento y por usuario. La colección exportada no contiene access tokens. Obtener un token nuevo mediante OAuth 2.0 Authorization Code con PKCE (S256) antes de ejecutarla. Usar como `base_url` el endpoint de API Gateway.
+El 29 de noviembre de 2026, mvn -B verify aprobó 17 pruebas, sin fallos, errores ni omisiones. Se amplía el ciclo de tickets con la descarga ZIP por usuario, usuario sin tickets (404) y falta de filtro (400). La evidencia está en evidencias/verificacion-local-s6.json. S3 se simula en estas pruebas locales.
 
-Las pruebas locales de semana 6 verifican además la descarga por usuario, HTTP 404 para un usuario sin tickets y HTTP 400 cuando no se indica ningún filtro. S3 está simulado en esas pruebas; el registro `evidencias/gateway-s3-real.json` conserva por separado la ejecución real anterior.
+La colección Postman de semana 6 se ejecutó con Newman contra API Gateway, EC2 y S3 reales: 15 solicitudes, 23 comprobaciones y cero fallos. Se verificó un PDF de 1030 bytes en S3 mediante HeadObject antes de eliminar el ticket de prueba. El resultado sin tokens ni encabezados Authorization está en evidencias/cloud-funcional-s6.json. La corrida por comandos se distingue de la demostración gráfica en Postman requerida para el video.
 
+La IP actual de EC2 es 3.219.35.28. Las once integraciones del Gateway se actualizaron a esta IP y la etapa lab confirmó su publicación. AWS CLI verificó las once rutas JWT con eventos.access y SSM confirmó Docker activo, EFS y los volúmenes de PDF/H2. Los metadatos OIDC publican el emisor esperado. Evidencia: evidencias/infraestructura-cloud-s6.json.
 
-## Validación de semana 6
-
-El 29 de noviembre de 2026, `mvn -B verify` aprobó 17 pruebas, sin fallos, errores ni omisiones. Se amplía el ciclo de tickets con la descarga ZIP por usuario, usuario sin tickets (404) y falta de filtro (400). La evidencia está en `evidencias/verificacion-local-s6.json`. S3 se simula en estas pruebas.
-
-La colección de semana 6 contiene 15 solicitudes; el paso adicional por usuario está preparado para la demostración y aún no se registra como una nueva ejecución cloud. La corrida histórica de 14 solicitudes del 23 de noviembre se conserva con su fecha. El 29 de noviembre se comprobó HTTP 401 sin token y la conclusión exitosa del pipeline histórico; eso no acredita una nueva ejecución funcional autenticada.
+La corrida histórica del 23 de noviembre se conserva con su fecha y método. La grabación Teams de 5 a 10 minutos y su entrega en AVA se realizan por separado.
