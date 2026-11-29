@@ -85,8 +85,10 @@ La integración pública usa HTTP hacia EC2:8080; el cliente usa HTTPS hacia Gat
 
 El 29 de noviembre de 2026, mvn -B verify aprobó 17 pruebas, sin fallos, errores ni omisiones. Se amplía el ciclo de tickets con la descarga ZIP por usuario, usuario sin tickets (404) y falta de filtro (400). La evidencia está en evidencias/verificacion-local-s6.json. S3 se simula en estas pruebas locales.
 
-La colección Postman de semana 6 se ejecutó con Newman contra API Gateway, EC2 y S3 reales: 15 solicitudes, 23 comprobaciones y cero fallos. Se verificó un PDF de 1030 bytes en S3 mediante HeadObject antes de eliminar el ticket de prueba. El resultado sin tokens ni encabezados Authorization está en evidencias/cloud-funcional-s6.json. La corrida por comandos se distingue de la demostración gráfica en Postman requerida para el video.
+La colección Postman de semana 6 se ejecutó con Newman contra API Gateway, EC2 y S3 reales: 15 solicitudes, 31 comprobaciones y cero fallos. Se verificó un PDF de 1030 bytes en S3 mediante HeadObject antes de eliminar el ticket de prueba. El resultado sin tokens ni encabezados Authorization está en evidencias/cloud-funcional-s6.json. La corrida por comandos se distingue de la demostración gráfica en Postman requerida para el video.
 
 La IP actual de EC2 es 3.219.35.28. Las once integraciones del Gateway se actualizaron a esta IP y la etapa lab confirmó su publicación. AWS CLI verificó las once rutas JWT con eventos.access y SSM confirmó Docker activo, EFS y los volúmenes de PDF/H2. Los metadatos OIDC publican el emisor esperado. Evidencia: evidencias/infraestructura-cloud-s6.json.
 
 La corrida histórica del 23 de noviembre se conserva con su fecha y método. La grabación Teams de 5 a 10 minutos y su entrega en AVA se realizan por separado.
+
+La auditoría final refuerza las comprobaciones de estadísticas (una reserva, dos entradas, ventas 20000), detalle modificado y cabeceras binarias PDF/ZIP. La última corrida aprobó las 31 comprobaciones contra AWS real.

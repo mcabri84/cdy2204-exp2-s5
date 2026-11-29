@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-11-29T21:51:44.278Z",
+  "fecha": "2026-11-29T22:13:09.113Z",
   "metodo": "Colección Postman ejecutada con Newman contra API Gateway, backend EC2 y S3 reales",
   "newmanVersion": "6.2.3",
   "backendCommit": "1fe4f20ea2090cbfe66304a2672a4b2979f9fbe8",
@@ -11,7 +11,7 @@
     "failed": 0
   },
   "assertions": {
-    "total": 23,
+    "total": 31,
     "pending": 0,
     "failed": 0
   },
@@ -36,7 +36,7 @@
       "method": "GET",
       "http": 200,
       "contentType": "application/json",
-      "bytes": 398,
+      "bytes": 477,
       "assertions": [
         {
           "test": "HTTP 200",
@@ -84,6 +84,18 @@
         {
           "test": "HTTP 200",
           "ok": true
+        },
+        {
+          "test": "Una reserva del evento",
+          "ok": true
+        },
+        {
+          "test": "Dos entradas vendidas",
+          "ok": true
+        },
+        {
+          "test": "Ventas del evento 20000",
+          "ok": true
         }
       ]
     },
@@ -117,6 +129,10 @@
         },
         {
           "test": "PDF",
+          "ok": true
+        },
+        {
+          "test": "Cabecera binaria PDF",
           "ok": true
         }
       ]
@@ -165,6 +181,10 @@
         {
           "test": "Misma clave S3",
           "ok": true
+        },
+        {
+          "test": "Detalle actualizado",
+          "ok": true
         }
       ]
     },
@@ -173,7 +193,7 @@
       "method": "GET",
       "http": 200,
       "contentType": "application/pdf",
-      "bytes": 1063,
+      "bytes": 1064,
       "assertions": [
         {
           "test": "HTTP 200",
@@ -181,6 +201,10 @@
         },
         {
           "test": "PDF",
+          "ok": true
+        },
+        {
+          "test": "Cabecera binaria PDF",
           "ok": true
         }
       ]
@@ -190,7 +214,7 @@
       "method": "GET",
       "http": 200,
       "contentType": "application/zip",
-      "bytes": 1070,
+      "bytes": 1075,
       "assertions": [
         {
           "test": "HTTP 200",
@@ -198,6 +222,10 @@
         },
         {
           "test": "ZIP",
+          "ok": true
+        },
+        {
+          "test": "Cabecera binaria ZIP",
           "ok": true
         }
       ]
@@ -207,7 +235,7 @@
       "method": "GET",
       "http": 200,
       "contentType": "application/zip",
-      "bytes": 1070,
+      "bytes": 1075,
       "assertions": [
         {
           "test": "HTTP 200",
@@ -215,6 +243,10 @@
         },
         {
           "test": "ZIP",
+          "ok": true
+        },
+        {
+          "test": "Cabecera binaria ZIP",
           "ok": true
         }
       ]
@@ -250,11 +282,11 @@
     {
       "ok": true,
       "accion": "S3 HeadObject",
-      "key": "36/resumen-36-b9e3c445-c183-4af0-9063-2fb477f2f710.pdf",
+      "key": "37/resumen-37-d316789a-aad8-46e2-b93b-c5571bcf4118.pdf",
       "object": {
         "ContentLength": 1030,
         "ContentType": "application/pdf",
-        "LastModified": "2026-11-29T21:51:35+00:00",
+        "LastModified": "2026-11-29T22:13:00+00:00",
         "ServerSideEncryption": "AES256"
       }
     }

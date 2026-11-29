@@ -234,7 +234,11 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));"
+              "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
+              "const estadisticas=pm.response.json();",
+              "pm.test(\"Una reserva del evento\",()=>pm.expect(estadisticas.reservas).to.eql(1));",
+              "pm.test(\"Dos entradas vendidas\",()=>pm.expect(estadisticas.entradasVendidas).to.eql(2));",
+              "pm.test(\"Ventas del evento 20000\",()=>pm.expect(estadisticas.totalVentas).to.eql(20000));"
             ]
           }
         }
@@ -275,7 +279,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
-              "pm.test(\"PDF\",()=>pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/pdf\"));"
+              "pm.test(\"PDF\",()=>pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/pdf\"));",
+              "pm.test(\"Cabecera binaria PDF\",()=>pm.expect(pm.response.text().slice(0,5)).to.eql(\"%PDF-\"));"
             ]
           }
         }
@@ -334,7 +339,7 @@
         "url": "{{base_url}}/api/tickets/{{ticket_id}}",
         "body": {
           "mode": "raw",
-          "raw": "{\"detalle\": \"Resumen corregido en demostracion S5\"}",
+          "raw": "{\"detalle\":\"Resumen corregido en demostracion S6\"}",
           "options": {
             "raw": {
               "language": "json"
@@ -349,7 +354,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
-              "pm.test(\"Misma clave S3\",()=>pm.expect(pm.response.json().claveS3).to.eql(pm.collectionVariables.get(\"clave_s3\")));"
+              "pm.test(\"Misma clave S3\",()=>pm.expect(pm.response.json().claveS3).to.eql(pm.collectionVariables.get(\"clave_s3\")));",
+              "pm.test(\"Detalle actualizado\",()=>pm.expect(pm.response.json().detalle).to.eql(JSON.parse(pm.request.body.raw).detalle));"
             ]
           }
         }
@@ -369,7 +375,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
-              "pm.test(\"PDF\",()=>pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/pdf\"));"
+              "pm.test(\"PDF\",()=>pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/pdf\"));",
+              "pm.test(\"Cabecera binaria PDF\",()=>pm.expect(pm.response.text().slice(0,5)).to.eql(\"%PDF-\"));"
             ]
           }
         }
@@ -389,7 +396,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
-              "pm.test(\"ZIP\",()=>pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/zip\"));"
+              "pm.test(\"ZIP\",()=>pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/zip\"));",
+              "pm.test(\"Cabecera binaria ZIP\",()=>pm.expect(pm.response.text().slice(0,2)).to.eql(\"PK\"));"
             ]
           }
         }
@@ -409,7 +417,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP 200\",()=>pm.response.to.have.status(200));",
-              "pm.test(\"ZIP\",()=>pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/zip\"));"
+              "pm.test(\"ZIP\",()=>pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\"application/zip\"));",
+              "pm.test(\"Cabecera binaria ZIP\",()=>pm.expect(pm.response.text().slice(0,2)).to.eql(\"PK\"));"
             ]
           }
         }
