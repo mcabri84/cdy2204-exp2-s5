@@ -1,0 +1,38 @@
+{
+  "fecha": "2026-11-29",
+  "comando": "mvn -B verify",
+  "resultado": "BUILD SUCCESS",
+  "tests": 17,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "alcance": "HTTP real contra Spring Boot, H2 temporal, PDF reales, JWT de pruebas con claves efímeras y JWKS local; S3Client simulado. No es una prueba AWS real.",
+  "comprobaciones_s6": [
+    "Descarga ZIP por usuario con PDF modificado",
+    "Usuario sin tickets devuelve 404",
+    "Descarga sin usuario ni evento devuelve 400"
+  ],
+  "suites": [
+    {
+      "name": "cl.duoc.reservastickets.SecurityIntegrationTests",
+      "tests": "13",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "cl.duoc.reservastickets.ReservasTicketsApplicationTests",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "cl.duoc.reservastickets.ResumenCompraIntegrationTests",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ]
+}

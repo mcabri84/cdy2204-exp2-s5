@@ -1,0 +1,20 @@
+{
+  "fecha": "2026-11-29",
+  "gateway": {
+    "method": "GET",
+    "url": "https://74ah7suova.execute-api.us-east-1.amazonaws.com/lab/api/eventos",
+    "authorization": "ausente",
+    "status": 401,
+    "body": {
+      "message": "Unauthorized"
+    },
+    "alcance": "Rechazo sin token; no valida integración funcional autenticada"
+  },
+  "pipeline_historico": {
+    "run_id": 45229246714,
+    "conclusion": "success",
+    "head_sha": "1fe4f20ea2090cbfe66304a2672a4b2979f9fbe8",
+    "comprobacion": "API GitHub consultada el 29 de noviembre; ejecución del 23 de noviembre"
+  },
+  "cloud_actual_con_token": "No ejecutado en esta sesión"
+}

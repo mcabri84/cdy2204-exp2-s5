@@ -1,4 +1,4 @@
-# CDY2204 Semana 5 Sistema de eventos y resumenes de compra
+# CDY2204 Semana 6 Sumativa 2 Sistema de reservas y tickets
 
 API REST con Java 17 y Spring Boot 4.0.9 para gestionar eventos, registrar compras y generar resúmenes PDF. Spring Security protege todos los endpoints de negocio mediante access tokens de Azure AD B2C con el permiso `eventos.access`.
 
@@ -74,8 +74,22 @@ java -jar target/reservas-tickets-0.0.1-SNAPSHOT.jar
 El workflow de GitHub Actions ejecuta `mvn verify`, construye la imagen Docker, la publica en Docker Hub y define el despliegue en el runner EC2 existente. La comprobación de arranque espera HTTP 401 en `/api/eventos`, porque la ruta requiere autenticación. La validación funcional con token se realiza por separado.
 
 
-## Despliegue y demostración S5 verificados
+## Evidencia histórica de despliegue y demostración
 
-API Gateway: `https://74ah7suova.execute-api.us-east-1.amazonaws.com/lab`. Once operaciones protegidas con JWT y `eventos.access`. Evidencia real: `evidencias/gateway-s3-real.json` (14 solicitudes, 21 comprobaciones, cero errores). Colección reproducible en `postman/`; definición Gateway en `infra/`. Instrucciones de grabación y entrega en `GUIA_ENTREGA_Y_VIDEO.txt`.
+API Gateway: `https://74ah7suova.execute-api.us-east-1.amazonaws.com/lab`. Once operaciones protegidas con JWT y `eventos.access`. Evidencia real: `evidencias/gateway-s3-real.json` (14 solicitudes, 21 comprobaciones, cero errores). Colección reproducible en `postman/`; definición Gateway en `infra/`. La evidencia corresponde al 23 de noviembre de 2026; no acredita una nueva corrida cloud.
 
 La integración pública usa HTTP hacia EC2:8080; el cliente usa HTTPS hacia Gateway. Spring Security también exige JWT en acceso directo. Esta configuración de laboratorio no impide saltarse Gateway con un token válido.
+
+
+## Validación de semana 6
+
+La colección `postman/CDY2204_S6_Sumativa2.postman_collection.json` prepara 15 solicitudes e incluye descargas por evento y por usuario. La colección exportada no contiene access tokens. Obtener un token nuevo mediante OAuth 2.0 Authorization Code con PKCE (S256) antes de ejecutarla. Usar como `base_url` el endpoint de API Gateway.
+
+Las pruebas locales de semana 6 verifican además la descarga por usuario, HTTP 404 para un usuario sin tickets y HTTP 400 cuando no se indica ningún filtro. S3 está simulado en esas pruebas; el registro `evidencias/gateway-s3-real.json` conserva por separado la ejecución real anterior.
+
+
+## Validación de semana 6
+
+El 29 de noviembre de 2026, `mvn -B verify` aprobó 17 pruebas, sin fallos, errores ni omisiones. Se amplía el ciclo de tickets con la descarga ZIP por usuario, usuario sin tickets (404) y falta de filtro (400). La evidencia está en `evidencias/verificacion-local-s6.json`. S3 se simula en estas pruebas.
+
+La colección de semana 6 contiene 15 solicitudes; el paso adicional por usuario está preparado para la demostración y aún no se registra como una nueva ejecución cloud. La corrida histórica de 14 solicitudes del 23 de noviembre se conserva con su fecha. El 29 de noviembre se comprobó HTTP 401 sin token y la conclusión exitosa del pipeline histórico; eso no acredita una nueva ejecución funcional autenticada.

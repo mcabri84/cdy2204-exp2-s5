@@ -169,6 +169,17 @@ class ResumenCompraIntegrationTests {
             assertNull(input.getNextEntry());
         }
 
+        // Verifica el segundo criterio de descarga exigido: filtro por usuario.
+        var zipUsuario = request("GET", "/api/tickets/descargar?usuario=comprador-prueba", null);
+        assertEquals(200, zipUsuario.statusCode());
+        try (var input = new ZipInputStream(new ByteArrayInputStream(zipUsuario.body()))) {
+            assertEquals(resumen.get("nombreArchivo"), input.getNextEntry().getName());
+            assertTrue(textoPdf(input.readAllBytes()).contains("Ingreso por puerta norte"));
+            assertNull(input.getNextEntry());
+        }
+        assertEquals(404, request("GET", "/api/tickets/descargar?usuario=sin-compras", null).statusCode());
+        assertEquals(400, request("GET", "/api/tickets/descargar", null).statusCode());
+
         assertEquals(204, request("DELETE", "/api/tickets/" + id, null).statusCode());
         assertFalse(Files.exists(archivo));
         assertTrue(objetos.isEmpty());
