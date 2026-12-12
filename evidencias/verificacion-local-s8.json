@@ -1,0 +1,51 @@
+{
+  "fecha": "2026-12-12",
+  "metodo": "mvn -B verify; pruebas locales",
+  "simulaciones": [
+    "S3",
+    "RabbitMQ en pruebas unitarias",
+    "Oracle mediante H2 modo Oracle"
+  ],
+  "suites": [
+    {
+      "name": "cl.duoc.reservastickets.SecurityIntegrationTests",
+      "tests": "16",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "6.768"
+    },
+    {
+      "name": "cl.duoc.reservastickets.TicketQueueTests",
+      "tests": "7",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "0.697"
+    },
+    {
+      "name": "cl.duoc.reservastickets.ReservasTicketsApplicationTests",
+      "tests": "1",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "1.707"
+    },
+    {
+      "name": "cl.duoc.reservastickets.OracleTicketStoreTests",
+      "tests": "2",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "0.031"
+    },
+    {
+      "name": "cl.duoc.reservastickets.ResumenCompraIntegrationTests",
+      "tests": "3",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "time": "19.849"
+    }
+  ]
+}

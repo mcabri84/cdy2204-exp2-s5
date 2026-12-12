@@ -40,3 +40,12 @@ data/
 .aws/
 *.pem
 *.key
+
+.env
+.env.*
+!env.example
+privado/
+*.jks
+*.p12
+*Wallet*.zip
+*wallet*.zip

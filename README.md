@@ -1,98 +1,55 @@
-# CDY2204 Semana 6 Sumativa 2 Sistema de reservas y tickets
+# CDY2204 Experiencia 3, Semana 8, Sumativa 3
 
-API REST con Java 17 y Spring Boot 4.0.9 para gestionar eventos, registrar compras y generar resúmenes PDF. Spring Security protege todos los endpoints de negocio mediante access tokens de Azure AD B2C con el permiso `eventos.access`.
+Sistema de reservas de eventos y tickets. Continuación de las experiencias 1 y 2, con Java 17, Spring Boot 4.0.9, Spring Security, RabbitMQ en Docker, Oracle Cloud, AWS S3 y API Gateway con Azure AD B2C.
 
-## Resumenes de compra
+## Flujo asíncrono
 
-Cada resumen utiliza el número de su reserva de compra como `numeroResumen`. Su identificador técnico `id` sigue siendo un UUID y se utiliza en las rutas de la API. El archivo contiene el número del resumen, evento, comprador, fecha, cantidad, precio unitario y total.
+Las operaciones GENERAR, SUBIR, MODIFICAR y ELIMINAR publican un mensaje JSON persistente en tickets.cola1 y esperan confirmación del broker. Cada mensaje tiene un messageId propio. Las lecturas y descargas no producen mensajes.
 
-El proceso tiene dos operaciones separadas:
+POST /api/colas/consumir?limite=10 obtiene hasta 10 mensajes (máximo 100), guarda cada uno en TICKETS_ASINCRONOS_S8 y confirma su recepción solamente después de la escritura. Los mensajes que fallan se rechazan sin reencolar; el dead letter exchange tickets.errores los lleva a tickets.cola2. GET /api/colas/estado muestra la cantidad disponible en ambas colas. Cola2 conserva los mensajes para diagnóstico y no se consume automáticamente.
 
-1. `POST /api/tickets/generar/{reservaId}` crea el PDF físico y registra sus metadatos. La respuesta incluye `numeroResumen`, `nombreArchivo` e `id`; `claveS3` es nula hasta la subida.
-2. `POST /api/tickets/{id}/subir` sube el archivo generado al bucket configurado. La carpeta de S3 se llama igual que `numeroResumen` y contiene el PDF cuyo nombre figura en `nombreArchivo`.
+El productor también envía a cola2 los tickets inválidos. Si el broker está caído no puede garantizarse el envío a ninguna cola: la operación devuelve error. La confirmación AMQP y la persistencia H2 no constituyen una transacción distribuida. La clave primaria del messageId evita duplicar una entrega ya guardada en Oracle.
 
-`GET /api/tickets/{id}/descargar` permite guardar el PDF en el computador. Antes de la subida lee el archivo local; después lo obtiene desde S3. `PUT /api/tickets/{id}` regenera el PDF con un detalle corregido y, si ya fue subido, actualiza el mismo objeto de S3. Las claves antiguas se conservan al modificar resúmenes de la versión anterior.
+## Roles y autenticación
+
+Todos los endpoints de negocio requieren un access token B2C válido: firma RSA, emisor, audiencia, expiración y policy. Además del permiso eventos.access, se exige la claim firmada extension_Rol:
+
+- DESCARGA: GET /api/tickets/descargar y GET /api/tickets/{id}/descargar.
+- GESTOR: todos los demás endpoints, incluido el consumo de mensajes.
+
+Sin token: 401. Token sin permiso o sin el rol apropiado: 403. Los roles no se asignan mediante parámetros de la petición ni mediante datos editables durante el registro del usuario. El administrador debe asignar el atributo en B2C y configurar su emisión en el flujo.
 
 ## Endpoints
 
-| Método | Ruta | Función |
+| Método | Ruta | Rol |
 |---|---|---|
-| GET | `/api/eventos` | Listar eventos |
-| POST | `/api/eventos` | Crear un evento |
-| POST | `/api/reservas` | Registrar una compra |
-| GET | `/api/eventos/{id}/estadisticas` | Consultar ventas del evento |
-| POST | `/api/tickets/generar/{reservaId}` | Generar el resumen PDF local |
-| POST | `/api/tickets/{id}/subir` | Subir el resumen a S3 |
-| GET | `/api/tickets/historial` | Consultar los resúmenes |
-| PUT | `/api/tickets/{id}` | Corregir el detalle y actualizar el PDF |
-| GET | `/api/tickets/{id}/descargar` | Descargar un PDF |
-| GET | `/api/tickets/descargar` | Descargar un ZIP filtrado por `eventoId` o `usuario` |
-| DELETE | `/api/tickets/{id}` | Eliminar el objeto S3, los metadatos y el PDF local |
+| GET, POST | /api/eventos | GESTOR |
+| POST | /api/reservas | GESTOR |
+| GET | /api/eventos/{id}/estadisticas | GESTOR |
+| POST | /api/tickets/generar/{reservaId} | GESTOR |
+| POST | /api/tickets/{id}/subir | GESTOR |
+| GET | /api/tickets/historial | GESTOR |
+| PUT, DELETE | /api/tickets/{id} | GESTOR |
+| GET | /api/tickets/{id}/descargar | DESCARGA |
+| GET | /api/tickets/descargar?usuario=... o eventoId=... | DESCARGA |
+| GET | /api/colas/estado | GESTOR |
+| POST | /api/colas/consumir?limite=10 | GESTOR |
 
-Ejemplo del cuerpo de una corrección:
+Los PDF se organizan en S3 por número de reserva. La operación de subida utiliza el SDK; las descargas posteriores leen el objeto de S3. Las modificaciones regeneran el PDF y actualizan el objeto previamente subido.
 
-```json
-{"detalle":"Ingreso por puerta norte"}
-```
+## Ejecución
 
-## Autenticacion
+1. Crear la tabla de Oracle ejecutando infra/oracle-s8.sql con un usuario de aplicación limitado a esa tabla.
+2. Copiar env.example a .env y completar la conexión Oracle, contraseña de RabbitMQ y bucket. Conservar los secretos fuera de Git. ORACLE_URL debe utilizar JDBC con TLS y las opciones requeridas por la base disponible.
+3. Ejecutar mvn -B verify para compilar y probar.
+4. Ejecutar docker compose up -d --build. RabbitMQ queda accesible solamente en la red interna de Docker; la administración se enlaza al loopback del host.
+5. Configurar en API Gateway las rutas de infra/api-eventos.openapi.json usando la IP real de EC2. Todas requieren el autorizador JWT B2C y eventos.access; Spring Security verifica además el rol.
+6. Importar postman/CDY2204_S8_Sumativa3.postman_collection.json y completar localmente token_gestor y token_descarga. No exportar tokens al repositorio.
 
-La API funciona sin sesiones y requiere un encabezado Bearer con un access token. El backend valida la firma RSA con las claves públicas de B2C, el emisor, las fechas, la audiencia de la API y el flujo `B2C_1_eventos_signupsignin`. El permiso requerido es `eventos.access`.
+Los registros previos de reservas y tickets siguen en H2. El consumidor utiliza una conexión JDBC independiente hacia la tabla nueva de Oracle Cloud. Sin ORACLE_URL, el consumidor informa el error y envía el mensaje a cola2; no sustituye Oracle por una base local.
 
-- Sin token o con un token inválido: HTTP 401.
-- Token válido sin el permiso requerido: HTTP 403.
-- Un ID token destinado al cliente no reemplaza al access token de la API.
+## Validación
 
-Los valores públicos del registro de eventos están configurados en `application.properties`. Se pueden sustituir mediante `B2C_ISSUER`, `B2C_JWKS_URI`, `B2C_AUDIENCE` y `B2C_POLICY`.
+Las pruebas de seguridad utilizan JWT firmados con claves efímeras y un servidor JWKS local. Las pruebas de tickets simulan S3 y la publicación AMQP. TicketQueueTests simula el canal para comprobar publicación persistente, confirmaciones, ACK posterior a la base de datos y rechazo de errores. OracleTicketStoreTests usa H2 en modo Oracle para verificar la escritura JDBC; no acredita conexión a Oracle Cloud.
 
-## Configuracion de almacenamiento
-
-| Variable | Uso |
-|---|---|
-| `S3_BUCKET` | Nombre del bucket para las operaciones de subida, descarga y eliminación |
-| `AWS_REGION` | Región AWS; valor predeterminado `us-east-1` |
-| `TICKETS_DIR` | Directorio persistente de los PDF; valor predeterminado `./data/tickets` |
-
-El SDK utiliza su cadena estándar de credenciales. En EC2 puede utilizar el rol IAM de la instancia. No se almacenan claves AWS ni tokens en el código.
-
-La base H2 de la aplicación se guarda en `./data/reservas`. El contenedor conserva los montajes del proyecto anterior: `/app/data` para H2 y `/tickets` para los PDF en EFS.
-
-## Compilacion y pruebas
-
-```bash
-mvn verify
-```
-
-Las pruebas de seguridad ejecutan solicitudes HTTP contra Spring Boot con JWT firmados mediante claves efímeras y un servidor local de claves públicas. Las pruebas de resúmenes verifican la creación de la compra, el PDF descargable, su número, el total, la carpeta de S3, la actualización del archivo, la descarga ZIP y la eliminación. Las bases y los archivos de prueba son temporales; S3 está simulado y no se accede al bucket real.
-
-## Ejecucion y despliegue
-
-```bash
-java -jar target/reservas-tickets-0.0.1-SNAPSHOT.jar
-```
-
-El workflow de GitHub Actions ejecuta `mvn verify`, construye la imagen Docker, la publica en Docker Hub y define el despliegue en el runner EC2 existente. La comprobación de arranque espera HTTP 401 en `/api/eventos`, porque la ruta requiere autenticación. La validación funcional con token se realiza por separado.
-
-
-## Evidencia histórica de despliegue y demostración
-
-API Gateway: `https://74ah7suova.execute-api.us-east-1.amazonaws.com/lab`. Once operaciones protegidas con JWT y `eventos.access`. Evidencia real: `evidencias/gateway-s3-real.json` (14 solicitudes, 21 comprobaciones, cero errores). Colección reproducible en `postman/`; definición Gateway en `infra/`. La evidencia corresponde al 23 de noviembre de 2026; no acredita una nueva corrida cloud.
-
-La integración pública usa HTTP hacia EC2:8080; el cliente usa HTTPS hacia Gateway. Spring Security también exige JWT en acceso directo. Esta configuración de laboratorio no impide saltarse Gateway con un token válido.
-
-
-## Validación de semana 6
-
-El 29 de noviembre de 2026, mvn -B verify aprobó 17 pruebas, sin fallos, errores ni omisiones. Se amplía el ciclo de tickets con la descarga ZIP por usuario, usuario sin tickets (404) y falta de filtro (400). La evidencia está en evidencias/verificacion-local-s6.json. S3 se simula en estas pruebas locales.
-
-La colección Postman de semana 6 se ejecutó con Newman contra API Gateway, EC2 y S3 reales: 15 solicitudes, 31 comprobaciones y cero fallos. Se verificó un PDF de 1030 bytes en S3 mediante HeadObject antes de eliminar el ticket de prueba. El resultado sin tokens ni encabezados Authorization está en evidencias/cloud-funcional-s6.json. La corrida por comandos se distingue de la demostración gráfica en Postman requerida para el video.
-
-La IP actual de EC2 es 3.219.35.28. Las once integraciones del Gateway se actualizaron a esta IP y la etapa lab confirmó su publicación. AWS CLI verificó las once rutas JWT con eventos.access y SSM confirmó Docker activo, EFS y los volúmenes de PDF/H2. Los metadatos OIDC publican el emisor esperado. Evidencia: evidencias/infraestructura-cloud-s6.json.
-
-La corrida histórica del 23 de noviembre se conserva con su fecha y método. La grabación Teams de 5 a 10 minutos y su entrega en AVA se realizan por separado.
-
-La auditoría final refuerza las comprobaciones de estadísticas (una reserva, dos entradas, ventas 20000), detalle modificado y cabeceras binarias PDF/ZIP. La última corrida aprobó las 31 comprobaciones contra AWS real.
-
-## Evidencia directa en Postman web
-
-El estudiante ejecutó la colección en el Runner de Postman web el 29 de noviembre de 2026 a las 19:45:29 de Santiago: 31 pruebas aprobadas, cero fallidas, omitidas y errores, en una iteración y 10,399 segundos. La captura original está en evidencias/postman-runner-s6.png y sus datos en evidencias/postman-gui-s6.json. El informe Word incluye una ampliación del resumen. La grabación Teams se entrega por separado.
+Las evidencias de semanas anteriores conservan su fecha y no acreditan un despliegue de semana 8. La ejecución real con RabbitMQ, Oracle Cloud, AWS y Postman debe identificarse por separado en las evidencias actuales.

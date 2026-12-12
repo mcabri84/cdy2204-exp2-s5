@@ -45,6 +45,8 @@ class ResumenCompraIntegrationTests {
     private int port;
     @MockitoBean
     private S3Client s3;
+    @MockitoBean
+    private TicketPublisher publisher;
     // La validacion criptografica se prueba en SecurityIntegrationTests.
     @MockitoBean
     private JwtDecoder decoder;
@@ -63,8 +65,11 @@ class ResumenCompraIntegrationTests {
         Jwt jwt = Jwt.withTokenValue("token-prueba")
             .header("alg", "RS256").subject("usuario-prueba")
             .issuedAt(Instant.now()).expiresAt(Instant.now().plusSeconds(3600))
-            .claim("scp", "eventos.access").build();
+            .claim("scp", "eventos.access").claim("extension_Rol", "GESTOR").build();
         when(decoder.decode("token-prueba")).thenReturn(jwt);
+        when(decoder.decode("token-descarga")).thenReturn(Jwt.withTokenValue("token-descarga")
+            .header("alg","RS256").subject("lector-prueba")
+            .claim("scp","eventos.access").claim("extension_Rol","DESCARGA").build());
         when(s3.putObject(any(PutObjectRequest.class), any(RequestBody.class)))
             .thenAnswer(invocation -> {
                 PutObjectRequest request = invocation.getArgument(0);
@@ -94,7 +99,7 @@ class ResumenCompraIntegrationTests {
 
     private HttpResponse<byte[]> request(String method, String path, String body) throws Exception {
         var request = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + path))
-            .timeout(Duration.ofSeconds(15)).header("Authorization", "Bearer token-prueba")
+            .timeout(Duration.ofSeconds(15)).header("Authorization", "Bearer " + (path.contains("/descargar") ? "token-descarga" : "token-prueba"))
             .method(method, body == null ? HttpRequest.BodyPublishers.noBody()
                 : HttpRequest.BodyPublishers.ofString(body));
         if (body != null) {

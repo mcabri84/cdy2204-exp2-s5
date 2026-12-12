@@ -1,0 +1,13 @@
+{
+  "publicacionConfirmada": true,
+  "fecha": "2026-12-12T16:38:03.830488603Z",
+  "rabbitmq": "real Docker EC2",
+  "oracle": "simulado; pendiente conexion Oracle Cloud",
+  "consumoConAck": true,
+  "ticketInvalidoCola2": true,
+  "mensajeMalformadoDLX": true,
+  "colasFinales": {
+    "cola1": 0,
+    "cola2": 0
+  }
+}

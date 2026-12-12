@@ -77,7 +77,7 @@ class SecurityIntegrationTests {
             .issuer(ISSUER).audience(AUDIENCE)
             .issueTime(Date.from(now)).notBeforeTime(Date.from(now.minusSeconds(10)))
             .expirationTime(Date.from(now.plusSeconds(3600)))
-            .claim("tfp", POLICY).claim("scp", "eventos.access");
+            .claim("tfp", POLICY).claim("scp", "eventos.access").claim("extension_Rol", "GESTOR");
     }
 
     private String sign(JWTClaimsSet.Builder claims, RSAKey key) throws Exception {
@@ -108,6 +108,7 @@ class SecurityIntegrationTests {
     @Test
     void allEndpointsRejectMissingToken() throws Exception {
         Map<String, String> endpoints = Map.ofEntries(
+            Map.entry("/api/colas/consumir", "POST"), Map.entry("/api/colas/estado", "GET"),
             Map.entry("/api/eventos", "GET"), Map.entry("/api/eventos?crear", "POST"),
             Map.entry("/api/reservas", "POST"), Map.entry("/api/eventos/1/estadisticas", "GET"),
             Map.entry("/api/tickets/generar/1", "POST"), Map.entry("/api/tickets/historial", "GET"),
@@ -135,6 +136,24 @@ class SecurityIntegrationTests {
         assertEquals(201, response.statusCode());
     }
 
+    @Test
+    void downloadRoleCannotManageEventsOrConsumeQueue() throws Exception {
+        String token=sign(claims().claim("extension_Rol","DESCARGA"),signingKey);
+        assertEquals(403,status(token));
+        assertEquals(403,request("POST","/api/colas/consumir",token,null).statusCode());
+        assertEquals(404,request("GET","/api/tickets/inexistente/descargar",token,null).statusCode());
+    }
+    @Test
+    void managerCannotDownloadWithoutDownloadPermission() throws Exception {
+        String token=sign(claims().claim("extension_Rol","GESTOR"),signingKey);
+        assertEquals(200,status(token));
+        assertEquals(403,request("GET","/api/tickets/inexistente/descargar",token,null).statusCode());
+    }
+
+    @Test
+    void validScopeWithoutAssignedRoleIsForbidden() throws Exception {
+        assertEquals(403,status(sign(claims().claim("extension_Rol",null),signingKey)));
+    }
     @Test
     void malformedTokenIsRejected() throws Exception {
         assertEquals(401, status("no-es-un-jwt"));

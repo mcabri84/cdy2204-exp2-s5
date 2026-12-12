@@ -18,17 +18,19 @@ public class TicketOperationsController {
     private final EventoRepository eventos;
     private final S3StorageService storage;
     private final ResumenPdfService pdf;
+    private final TicketPublisher publisher;
 
     public TicketOperationsController(
             TicketRepository tickets,
             ReservaRepository reservas,
             EventoRepository eventos,
-            S3StorageService storage, ResumenPdfService pdf) {
+            S3StorageService storage, ResumenPdfService pdf, TicketPublisher publisher) {
         this.tickets = tickets;
         this.reservas = reservas;
         this.eventos = eventos;
         this.storage = storage;
         this.pdf = pdf;
+        this.publisher = publisher;
     }
 
     private Ticket buscar(String id) {
@@ -124,7 +126,9 @@ public class TicketOperationsController {
             if (t.claveS3 != null) {
                 t.claveS3 = storage.subir(t, pdf.archivo(t));
             }
-            return tickets.save(t);
+            tickets.save(t);
+            publisher.publicar(t, "MODIFICAR");
+            return t;
         } catch (IOException ex) {
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR,
                 "No se pudo actualizar el resumen PDF", ex);
@@ -151,6 +155,7 @@ public class TicketOperationsController {
         if (t.claveS3 != null)
             storage.eliminar(t.claveS3);
 
+        publisher.publicar(t, "ELIMINAR");
         tickets.delete(t);
 
         try {

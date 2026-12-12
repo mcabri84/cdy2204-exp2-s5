@@ -16,15 +16,17 @@ public class TicketController {
     private final TicketRepository tickets;
     private final S3StorageService almacenamiento;
     private final ResumenPdfService pdf;
+    private final TicketPublisher publisher;
 
     public TicketController(ReservaRepository reservas, EventoRepository eventos,
                             TicketRepository tickets, S3StorageService almacenamiento,
-                            ResumenPdfService pdf) {
+                            ResumenPdfService pdf, TicketPublisher publisher) {
         this.reservas = reservas;
         this.eventos = eventos;
         this.tickets = tickets;
         this.almacenamiento = almacenamiento;
         this.pdf = pdf;
+        this.publisher = publisher;
     }
 
     @PostMapping("/generar/{reservaId}")
@@ -42,7 +44,9 @@ public class TicketController {
         ticket.nombreArchivo = "resumen-" + ticket.numeroResumen + "-" + ticket.id + ".pdf";
         ticket.fechaGeneracion = LocalDateTime.now();
         pdf.generar(ticket, reserva, evento);
-        return ResponseEntity.status(HttpStatus.CREATED).body(tickets.save(ticket));
+        tickets.save(ticket);
+        publisher.publicar(ticket, "GENERAR");
+        return ResponseEntity.status(HttpStatus.CREATED).body(ticket);
     }
 
     @PostMapping("/{id}/subir")
@@ -54,6 +58,8 @@ public class TicketController {
                 "El archivo del resumen no esta disponible para subir");
         }
         ticket.claveS3 = almacenamiento.subir(ticket, pdf.archivo(ticket));
-        return tickets.save(ticket);
+        tickets.save(ticket);
+        publisher.publicar(ticket, "SUBIR");
+        return ticket;
     }
 }
