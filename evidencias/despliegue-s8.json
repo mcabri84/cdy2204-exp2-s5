@@ -1,0 +1,32 @@
+{
+  "fecha": "2026-12-12T17:53:26.298Z",
+  "instancia": "i-03585a53cbc1f6a69",
+  "ip": "44.201.9.230",
+  "imagen": "duoc-reservas-s8:local",
+  "jarSha256": "0ae709bcddcf79c74dba7cc92e80f24f330d0e094169cec51a21043530ca5ac5",
+  "puertoBackend": 8080,
+  "gateway": "https://74ah7suova.execute-api.us-east-1.amazonaws.com/lab",
+  "rutas": 13,
+  "rabbit": {
+    "contenedor": "duoc-rabbit-s8",
+    "red": "duoc-s8",
+    "puertosPublicados": false
+  },
+  "oracle": {
+    "base": "TICKETSS8",
+    "tabla": "TICKETS_ASINCRONOS_S8",
+    "usuario": "S8_APP",
+    "tls": true,
+    "credencialAdminEnApp": false
+  },
+  "verificacion": {
+    "newmanSolicitudes": 22,
+    "newmanComprobaciones": 40,
+    "fallos": 0,
+    "filasOracle": 12,
+    "filasTicketFinal": 4
+  },
+  "limites": [
+    "Presentacion grafica y grabacion Teams pendientes"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "fecha": "2026-12-12T16:38:03Z",
+  "metodo": "AWS CLI y SSM, comprobacion real",
+  "ec2": {
+    "id": "i-03585a53cbc1f6a69",
+    "ipPublica": "44.201.9.230"
+  },
+  "rabbitmq": {
+    "contenedor": "duoc-rabbit-s8",
+    "version": "4.2.9",
+    "imagen": "rabbitmq:4.2-management",
+    "puertosPublicados": {},
+    "colas": [
+      {
+        "nombre": "tickets.cola1",
+        "durable": true,
+        "deadLetterExchange": "tickets.errores",
+        "deadLetterRoutingKey": "tickets.cola2"
+      },
+      {
+        "nombre": "tickets.cola2",
+        "durable": true
+      }
+    ],
+    "mensajesTrasPrueba": {
+      "cola1": 0,
+      "cola2": 0
+    }
+  },
+  "oracle": "No comprobado todavia",
+  "gateway": "Configuracion actual de JWT comprobada; actualizacion de rutas pendiente"
+}

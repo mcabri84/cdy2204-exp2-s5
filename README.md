@@ -53,3 +53,9 @@ Los registros previos de reservas y tickets siguen en H2. El consumidor utiliza 
 Las pruebas de seguridad utilizan JWT firmados con claves efímeras y un servidor JWKS local. Las pruebas de tickets simulan S3 y la publicación AMQP. TicketQueueTests simula el canal para comprobar publicación persistente, confirmaciones, ACK posterior a la base de datos y rechazo de errores. OracleTicketStoreTests usa H2 en modo Oracle para verificar la escritura JDBC; no acredita conexión a Oracle Cloud.
 
 Las evidencias de semanas anteriores conservan su fecha y no acreditan un despliegue de semana 8. La ejecución real con RabbitMQ, Oracle Cloud, AWS y Postman debe identificarse por separado en las evidencias actuales.
+
+## Verificacion cloud de semana 8
+
+El 12 de diciembre de 2026 aprobaron 22 solicitudes y 40 comprobaciones de la coleccion Postman completa, ejecutada mediante Newman contra servicios cloud reales. La consulta JDBC independiente a Oracle Cloud confirmo 12 filas y las cuatro operaciones del ticket final. La prueba controlada de un mensaje invalido verifico su transferencia de cola1 a cola2. Las evidencias JSON estan en evidencias/.
+
+La base TICKETSS8 utiliza Oracle 19c Always Free en sa-santiago-1. S8_APP accede por TCPS con validacion del nombre del servidor; la ACL permite solamente la IP del EC2. Si la IP del laboratorio cambia, deben actualizarse las integraciones Gateway y la ACL de Oracle. Las credenciales se mantienen fuera del repositorio. La presentacion en Teams se prepara y entrega por separado.

@@ -1,0 +1,44 @@
+{
+  "fecha": "2026-12-12T17:49:16.506Z",
+  "metodo": "OCI CLI con security_token y JDBC desde contenedor Java en EC2",
+  "base": {
+    "nombre": "TICKETSS8",
+    "region": "sa-santiago-1",
+    "isFreeTier": true,
+    "version": "19c",
+    "estado": "AVAILABLE",
+    "acl": [
+      "44.201.9.230/32"
+    ]
+  },
+  "conexion": {
+    "protocolo": "TCPS TLS",
+    "ssl_server_dn_match": true,
+    "usuario": "S8_APP"
+  },
+  "tabla": "TICKETS_ASINCRONOS_S8",
+  "bootstrap": {
+    "exito": true,
+    "filasIniciales": 0,
+    "createTableRevocado": true
+  },
+  "persistenciaAplicacion": {
+    "comprobada": true,
+    "metodo": "Coleccion completa Postman ejecutada con Newman y consulta JDBC independiente posterior",
+    "filasTotales": 12,
+    "ticketPrueba": "5d95f603-45e6-401a-ad16-92e67a8b032b",
+    "filasTicketPrueba": 4,
+    "operaciones": [
+      "ELIMINAR:3",
+      "GENERAR:3",
+      "MODIFICAR:3",
+      "SUBIR:3"
+    ],
+    "mensajesTicket": [
+      "38c096dd-490a-4c3a-a678-0053445e56c8:GENERAR",
+      "1f38f909-1559-43d1-ab52-1a4782011b91:SUBIR",
+      "46729fe4-2e6a-448f-a658-212c4073b825:MODIFICAR",
+      "4d705d77-f848-49f1-b09c-2f59f560efc4:ELIMINAR"
+    ]
+  }
+}

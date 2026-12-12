@@ -1,0 +1,391 @@
+{
+  "fecha": "2026-12-12T17:48:26.636Z",
+  "metodo": "Coleccion Postman ejecutada mediante Newman contra servicios cloud reales",
+  "gateway": "https://74ah7suova.execute-api.us-east-1.amazonaws.com/lab",
+  "requests": {
+    "total": 22,
+    "pending": 0,
+    "failed": 0
+  },
+  "assertions": {
+    "total": 40,
+    "pending": 0,
+    "failed": 0
+  },
+  "error": null,
+  "failures": [],
+  "resultados": [
+    {
+      "nombre": "01 Sin token - rechazo Gateway",
+      "method": "GET",
+      "http": 401,
+      "contentType": "application/json",
+      "bytes": 26,
+      "assertions": [
+        {
+          "test": "HTTP 401",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "nombre": "02 Listar eventos autenticado",
+      "method": "GET",
+      "http": 200,
+      "contentType": "application/json",
+      "bytes": 793,
+      "assertions": [
+        {
+          "test": "HTTP 200",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "nombre": "03 Crear evento de demostracion",
+      "method": "POST",
+      "http": 201,
+      "contentType": "application/json",
+      "bytes": 75,
+      "assertions": [
+        {
+          "test": "HTTP 201",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "nombre": "04 Crear compra",
+      "method": "POST",
+      "http": 201,
+      "contentType": "application/json",
+      "bytes": 159,
+      "assertions": [
+        {
+          "test": "HTTP 201",
+          "ok": true
+        },
+        {
+          "test": "Total 20000",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "nombre": "05 Estadisticas del evento",
+      "method": "GET",
+      "http": 200,
+      "contentType": "application/json",
+      "bytes": 72,
+      "assertions": [
+        {
+          "test": "HTTP 200",
+          "ok": true
+        },
+        {
+          "test": "Una reserva del evento",
+          "ok": true
+        },
+        {
+          "test": "Dos entradas vendidas",
+          "ok": true
+        },
+        {
+          "test": "Ventas del evento 20000",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "nombre": "06 Generar resumen PDF local",
+      "method": "POST",
+      "http": 201,
+      "contentType": "application/json",
+      "bytes": 277,
+      "assertions": [
+        {
+          "test": "HTTP 201",
+          "ok": true
+        },
+        {
+          "test": "Todavia sin S3",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "nombre": "07 Descargar PDF antes de subir",
+      "method": "GET",
+      "http": 200,
+      "contentType": "application/pdf",
+      "bytes": 1029,
+      "assertions": [
+        {
+          "test": "HTTP 200",
+          "ok": true
+        },
+        {
+          "test": "PDF",
+          "ok": true
+        },
+        {
+          "test": "Cabecera binaria PDF",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "nombre": "08 Subir resumen a S3",
+      "method": "POST",
+      "http": 200,
+      "contentType": "application/json",
+      "bytes": 326,
+      "assertions": [
+        {
+          "test": "HTTP 200",
+          "ok": true
+        },
+        {
+          "test": "Carpeta por numero de resumen",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "nombre": "09 Historial de resumenes",
+      "method": "GET",
+      "http": 200,
+      "contentType": "application/json",
+      "bytes": 328,
+      "assertions": [
+        {
+          "test": "HTTP 200",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "nombre": "10 Modificar resumen subido",
+      "method": "PUT",
+      "http": 200,
+      "contentType": "application/json",
+      "bytes": 360,
+      "assertions": [
+        {
+          "test": "HTTP 200",
+          "ok": true
+        },
+        {
+          "test": "Misma clave S3",
+          "ok": true
+        },
+        {
+          "test": "Detalle actualizado",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "nombre": "11 Descargar PDF desde S3",
+      "method": "GET",
+      "http": 200,
+      "contentType": "application/pdf",
+      "bytes": 1062,
+      "assertions": [
+        {
+          "test": "HTTP 200",
+          "ok": true
+        },
+        {
+          "test": "PDF",
+          "ok": true
+        },
+        {
+          "test": "Cabecera binaria PDF",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "nombre": "12 Descargar ZIP del evento",
+      "method": "GET",
+      "http": 200,
+      "contentType": "application/zip",
+      "bytes": 1069,
+      "assertions": [
+        {
+          "test": "HTTP 200",
+          "ok": true
+        },
+        {
+          "test": "ZIP",
+          "ok": true
+        },
+        {
+          "test": "Cabecera binaria ZIP",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "nombre": "13 Descargar ZIP del usuario",
+      "method": "GET",
+      "http": 200,
+      "contentType": "application/zip",
+      "bytes": 1069,
+      "assertions": [
+        {
+          "test": "HTTP 200",
+          "ok": true
+        },
+        {
+          "test": "ZIP",
+          "ok": true
+        },
+        {
+          "test": "Cabecera binaria ZIP",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "nombre": "14 Eliminar ticket de prueba",
+      "method": "DELETE",
+      "http": 204,
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 0,
+      "assertions": [
+        {
+          "test": "HTTP 204",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "nombre": "15 Confirmar eliminacion",
+      "method": "GET",
+      "http": 404,
+      "contentType": "application/json",
+      "bytes": 142,
+      "assertions": [
+        {
+          "test": "HTTP 404",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "nombre": "16 DESCARGA no puede listar eventos",
+      "method": "GET",
+      "http": 403,
+      "bytes": 0,
+      "assertions": [
+        {
+          "test": "Rol DESCARGA rechazado fuera de descarga",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "nombre": "17 GESTOR no puede descargar",
+      "method": "GET",
+      "http": 403,
+      "bytes": 0,
+      "assertions": [
+        {
+          "test": "Rol GESTOR no permite descargas",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "nombre": "18 Consultar estado de colas",
+      "method": "GET",
+      "http": 200,
+      "contentType": "application/json",
+      "bytes": 22,
+      "assertions": [
+        {
+          "test": "Estado disponible",
+          "ok": true
+        },
+        {
+          "test": "Dos colas",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "nombre": "19 Consumir cola1 y persistir en Oracle",
+      "method": "POST",
+      "http": 200,
+      "contentType": "application/json",
+      "bytes": 28,
+      "assertions": [
+        {
+          "test": "Consumo disponible",
+          "ok": true
+        },
+        {
+          "test": "Persistencia sin errores",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "nombre": "20 DESCARGA no puede consumir",
+      "method": "POST",
+      "http": 403,
+      "bytes": 0,
+      "assertions": [
+        {
+          "test": "Consumidor protegido",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "nombre": "21 Consumidor rechaza limite invalido",
+      "method": "POST",
+      "http": 400,
+      "contentType": "application/json",
+      "bytes": 104,
+      "assertions": [
+        {
+          "test": "Limite validado",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "nombre": "22 Colas sin token",
+      "method": "GET",
+      "http": 401,
+      "contentType": "application/json",
+      "bytes": 26,
+      "assertions": [
+        {
+          "test": "Colas requieren autenticacion",
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "s3": [
+    {
+      "ok": true,
+      "accion": "S3 HeadObject",
+      "key": "41/resumen-41-5d95f603-45e6-401a-ad16-92e67a8b032b.pdf",
+      "objeto": {
+        "ContentLength": 1029,
+        "ContentType": "application/pdf",
+        "ServerSideEncryption": "AES256"
+      }
+    }
+  ],
+  "limites": [
+    "Corrida Newman; la demostracion grafica en Postman y grabacion Teams se verifican por separado.",
+    "Tokens, Authorization y cuerpos de usuario se omiten."
+  ],
+  "ticketPrueba": "5d95f603-45e6-401a-ad16-92e67a8b032b"
+}

@@ -1,0 +1,32 @@
+{
+  "fecha": "2026-12-12T17:51:27.879Z",
+  "metodo": "Productor de diagnostico Java publica mensaje deliberadamente invalido; consumidor real de Spring Boot lo rechaza hacia DLX y cola2",
+  "publicacion": "MENSAJE_INVALIDO_PUBLICADO=7d7b17a8-a72a-4c6f-94be-41ddfe21feab\nCOLA_DESTINO=tickets.cola1",
+  "comprobaciones": [
+    {
+      "prueba": "Antes del consumo",
+      "http": 200,
+      "resultado": {
+        "cola1": 1,
+        "cola2": 0
+      }
+    },
+    {
+      "prueba": "Consumir mensaje invalido",
+      "http": 200,
+      "resultado": {
+        "guardados": 0,
+        "errores": 1
+      }
+    },
+    {
+      "prueba": "Despues del consumo",
+      "http": 200,
+      "resultado": {
+        "cola1": 0,
+        "cola2": 1
+      }
+    }
+  ],
+  "limite": "Prueba controlada de JSON invalido; no representa una caida real de Oracle ni del broker"
+}

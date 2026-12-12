@@ -1,0 +1,123 @@
+{
+  "fecha": "2026-12-12T17:20:17.532Z",
+  "rutas": [
+    {
+      "ruta": "GET /api/tickets/historial",
+      "autorizacion": "JWT",
+      "scopes": [
+        "eventos.access"
+      ],
+      "integracion": "integrations/nky8vk9"
+    },
+    {
+      "ruta": "PUT /api/tickets/{id}",
+      "autorizacion": "JWT",
+      "scopes": [
+        "eventos.access"
+      ],
+      "integracion": "integrations/spuund6"
+    },
+    {
+      "ruta": "POST /api/eventos",
+      "autorizacion": "JWT",
+      "scopes": [
+        "eventos.access"
+      ],
+      "integracion": "integrations/80axmaa"
+    },
+    {
+      "ruta": "POST /api/tickets/generar/{reservaId}",
+      "autorizacion": "JWT",
+      "scopes": [
+        "eventos.access"
+      ],
+      "integracion": "integrations/niefw8p"
+    },
+    {
+      "ruta": "GET /api/colas/estado",
+      "autorizacion": "JWT",
+      "scopes": [
+        "eventos.access"
+      ],
+      "integracion": "integrations/ta37dv8"
+    },
+    {
+      "ruta": "GET /api/tickets/{id}/descargar",
+      "autorizacion": "JWT",
+      "scopes": [
+        "eventos.access"
+      ],
+      "integracion": "integrations/5iihhlp"
+    },
+    {
+      "ruta": "DELETE /api/tickets/{id}",
+      "autorizacion": "JWT",
+      "scopes": [
+        "eventos.access"
+      ],
+      "integracion": "integrations/2cb9y4m"
+    },
+    {
+      "ruta": "GET /api/tickets/descargar",
+      "autorizacion": "JWT",
+      "scopes": [
+        "eventos.access"
+      ],
+      "integracion": "integrations/sgaa6to"
+    },
+    {
+      "ruta": "GET /api/eventos",
+      "autorizacion": "JWT",
+      "scopes": [
+        "eventos.access"
+      ],
+      "integracion": "integrations/x4aebjk"
+    },
+    {
+      "ruta": "POST /api/reservas",
+      "autorizacion": "JWT",
+      "scopes": [
+        "eventos.access"
+      ],
+      "integracion": "integrations/ri4ol32"
+    },
+    {
+      "ruta": "POST /api/tickets/{id}/subir",
+      "autorizacion": "JWT",
+      "scopes": [
+        "eventos.access"
+      ],
+      "integracion": "integrations/8m8pala"
+    },
+    {
+      "ruta": "POST /api/colas/consumir",
+      "autorizacion": "JWT",
+      "scopes": [
+        "eventos.access"
+      ],
+      "integracion": "integrations/bmlqugh"
+    },
+    {
+      "ruta": "GET /api/eventos/{id}/estadisticas",
+      "autorizacion": "JWT",
+      "scopes": [
+        "eventos.access"
+      ],
+      "integracion": "integrations/hpxaar0"
+    }
+  ],
+  "autorizador": {
+    "AuthorizerId": "93j9so",
+    "AuthorizerType": "JWT",
+    "IdentitySource": [
+      "$request.header.Authorization"
+    ],
+    "JwtConfiguration": {
+      "Audience": [
+        "0c3e4311-80ac-4edb-8a72-7c9b248cbfb1"
+      ],
+      "Issuer": "https://gestionguiasmcabri2026.b2clogin.com/tfp/3f3062b4-4f5c-4d4f-a8de-239dc8df83f7/b2c_1_eventos_signupsignin/v2.0/"
+    },
+    "Name": "b2c-eventos"
+  }
+}
